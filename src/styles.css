@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--background); color: var(--highlight); font: 20px/1.5 'Pixelify Sans', monospace; text-align: center; overflow-x: hidden; }
+h1, h2, .btn, .badge, .sound, .count, .year { font-family: 'Press Start 2P', monospace; }
+h1 { font-size: clamp(20px, 6vw, 40px); line-height: 1.5; color: var(--secondary); text-shadow: 4px 4px 0 #000a; margin: 0; }
+h2 { font-size: clamp(15px, 4vw, 22px); line-height: 1.6; margin: 0; }
+p { margin: 0; max-width: 34em; }
+img, .sprite { image-rendering: pixelated; max-width: 100%; height: auto; }
+.scene { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 64px 16px 32px; animation: in .5s steps(5); }
+.btn { font-size: 12px; line-height: 1.5; padding: 14px 18px; border: 0; cursor: pointer; background: var(--primary); color: var(--background); box-shadow: 0 0 0 4px var(--highlight), 6px 6px 0 4px #0008; margin: 8px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:focus-visible, .plain:focus-visible, .sound:focus-visible { outline: 3px dashed var(--accent); outline-offset: 8px; }
+.yes { background: var(--accent); } .yes:hover { animation: hop .5s steps(3) infinite; }
+.no { touch-action: none; }
+.no.loose { position: fixed; z-index: 5; margin: 0; }
+.hole { width: 110px; }
+.plain { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 4px; }
+.link { text-decoration: underline; }
+.sound { position: fixed; top: 12px; right: 12px; z-index: 6; font-size: 10px; background: var(--background); color: var(--secondary); border: 3px solid var(--primary); padding: 8px; cursor: pointer; }
+.dialogue { width: min(92vw, 560px); padding: 22px; background: #282047; border: 4px solid var(--highlight); box-shadow: 0 0 0 4px var(--primary), 8px 8px 0 4px #0008; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.paper { background: var(--highlight); color: var(--background); border-color: var(--primary); animation: unfold .6s steps(6); transform-origin: top; }
+.typed { min-height: 7.5em; width: 100%; text-align: left; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.badge { font-size: 11px; color: var(--accent); }
+.blink, .cursor { animation: blink 1s steps(1) infinite; }
+.row { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.row .photo { width: min(40vw, 200px); }
+.choices { min-height: 70px; }
+.env { display: flex; flex-direction: column; align-items: center; animation: bob 2s steps(4) infinite; }
+.env.opening { animation: open .7s steps(7) forwards; }
+.float { animation: bob 2s steps(4) infinite; } .pop { animation: pop .6s steps(4); }
+.kids { display: flex; align-items: flex-end; gap: 4px; position: relative; }
+.wave > svg:not(.float) { animation: wave .8s steps(2) infinite; }
+.photo { width: 220px; border: 6px solid #fff; box-shadow: 6px 6px 0 #0008; }
+.count { font-size: 80px; color: var(--accent); animation: pop .8s steps(5); }
+.year { display: flex; gap: 14px; } .year s { opacity: .5; } .year strong { color: var(--accent); animation: pop 1s steps(5); }
+.big { animation: pop 1s steps(6) .3s both; }
+small { font-size: 16px; opacity: .8; margin-top: 16px; }
+.bg, .fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.dot { position: absolute; width: 4px; height: 4px; background: var(--secondary); animation: blink 3s steps(2) infinite; }
+.heartdot { background: none; color: var(--accent); font-style: normal; }
+.cloud { position: absolute; opacity: .18; animation: drift 40s linear infinite; }
+.one { top: 12%; } .two { top: 68%; animation-delay: -20s; }
+.burst { position: absolute; }
+.burst i { position: absolute; width: 6px; height: 6px; background: var(--accent); opacity: 0; animation: boom 2.4s steps(10) var(--d) infinite; }
+.burst i:nth-child(odd) { background: var(--secondary); }
+.fx b { position: absolute; top: -10px; width: 7px; height: 7px; background: var(--primary); animation: fall 5s linear infinite; }
+.fx b:nth-of-type(3n) { background: var(--accent); }
+.sunset { position: relative; width: min(92vw, 520px); height: 180px; display: flex; justify-content: center; align-items: flex-end; border: 4px solid var(--primary); overflow: hidden; background: linear-gradient(#3b2d6b 0 30%, #7a5599 30% 52%, #c97fae 52% 70%, #f5a9cb 70% 80%, #4a3a78 80%); }
+.sunset > i { position: absolute; width: 70px; height: 70px; bottom: 36px; right: 12%; background: #ffe0b5; box-shadow: 0 0 0 8px #ffe0b544; }
+.sunset .kids { margin-bottom: 8px; }
+@keyframes in { from { opacity: 0 } }
+@keyframes blink { 50% { opacity: .15 } }
+@keyframes bob { 50% { transform: translateY(-10px) } }
+@keyframes hop { 50% { transform: translateY(-7px) } }
+@keyframes wave { 50% { transform: rotate(6deg) } }
+@keyframes open { to { transform: scale(2.2); opacity: 0 } }
+@keyframes unfold { from { transform: scaleY(.05) } }
+@keyframes pop { from { transform: scale(0) } 70% { transform: scale(1.2) } }
+@keyframes drift { from { left: -130px } to { left: 100% } }
+@keyframes boom { from { opacity: 1; transform: rotate(var(--a)) translateX(0) } to { opacity: 0; transform: rotate(var(--a)) translateX(90px) } }
+@keyframes fall { to { transform: translateY(105vh) rotate(360deg) } }
+.still *, .still *::before { animation: none !important; }
+.still .fx { display: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } .fx { display: none; } }
